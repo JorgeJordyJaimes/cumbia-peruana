@@ -538,7 +538,6 @@ export function AdminBlogManager({ initialArticles }: AdminBlogManagerProps) {
 
                 <ImageUploader
                   folderPath="blog"
-                  fileId={activeArticle.slug || "nuevo-articulo"}
                   suffix="portada"
                   currentUrl={activeArticle.imagen_portada_url}
                   onUploaded={(url: string) => {

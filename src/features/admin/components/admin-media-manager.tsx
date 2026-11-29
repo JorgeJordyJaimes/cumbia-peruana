@@ -519,7 +519,6 @@ export function AdminMediaManager({
 
                       <ImageUploader
                         folderPath="albumes"
-                        fileId={album.id}
                         suffix="portada"
                         currentUrl={album.coverUrl}
                         label={`Subir ${frontLabel}`}
@@ -559,7 +558,6 @@ export function AdminMediaManager({
 
                       <ImageUploader
                         folderPath="albumes"
-                        fileId={album.id}
                         suffix="contraportada"
                         currentUrl={album.backCoverUrl}
                         label={`Subir ${backLabel}`}
@@ -713,7 +711,6 @@ export function AdminMediaManager({
                   <div className="pt-2 border-t-2 border-[#1F1305]/15">
                     <ImageUploader
                       folderPath="grupos"
-                      fileId={group.id}
                       suffix="foto"
                       currentUrl={group.photoUrl}
                       label="Fotografía Oficial de la Agrupación (WebP)"
@@ -774,7 +771,6 @@ export function AdminMediaManager({
 
                 <ImageUploader
                   folderPath="personas"
-                  fileId={person.id}
                   suffix="foto"
                   currentUrl={person.photoUrl}
                   label="Fotografía del Músico / Compositor"
@@ -841,7 +837,6 @@ export function AdminMediaManager({
 
                 <ImageUploader
                   folderPath="sellos"
-                  fileId={label.id}
                   suffix="logo"
                   currentUrl={label.logoUrl}
                   label="Logotipo del Sello Discográfico"

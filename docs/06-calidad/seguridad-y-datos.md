@@ -67,6 +67,7 @@ El acceso a los recursos de Supabase se segmenta en tres roles principales:
 
 ### 3.2 Bucket de Almacenamiento (`media`)
 - **Acceso Público:** Lectura pública de objetos permitida sin token para alimentar el CDN y la visualización de carátulas en el navegador.
+- **Listado de objetos restringido:** la política `SELECT` de `storage.objects` exige `authenticated` + `public.is_admin()` (`20261128000000_media_bucket_no_public_listing.sql`). El bucket sigue sirviendo imágenes por `/storage/v1/object/public/**`, pero `anon` ya no puede enumerar claves de borradores. Los nombres de objeto son opacos (UUID) y no incluyen slugs editoriales.
 - **Inserción Filtrada por MIME y administrador:**
   ```sql
   CREATE POLICY "Subida de archivos en media para admin"
@@ -79,6 +80,8 @@ El acceso a los recursos de Supabase se segmenta en tres roles principales:
   ```
 
 > **Estado verificado:** el registro público de Supabase Auth está deshabilitado (`disable_signup: true`). El login por correo permanece activo para las cuentas existentes. RLS además restringe todas las mutaciones a `public.is_admin()`.
+
+> **Borradores editoriales:** `personas.biografia` solo recibe el contenido de un informe pericial cuando `estado = 'publicado'`. El editor ya no replica borradores a la columna pública, por lo que `/informes`, `/informes/[id]` y el RPC genealógico anónimo no exponen texto no publicado.
 
 ---
 

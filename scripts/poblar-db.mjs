@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { createClient } from '@supabase/supabase-js';
 
 // Cargar variables de .env.local
@@ -25,6 +26,42 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 if (!token) {
   console.error('\n❌ Error: No se encontró SUPABASE_ACCESS_TOKEN en el entorno ni en .env.local\n');
   process.exit(1);
+}
+
+// Resolver la CLI local fijada por package-lock.json. `npx supabase` resolvía
+// una versión mutable del registro y le entregaba el token de gestión.
+const require = createRequire(import.meta.url);
+let cliEntry;
+try {
+  const cliManifestPath = require.resolve('supabase/package.json');
+  const cliManifest = JSON.parse(fs.readFileSync(cliManifestPath, 'utf8'));
+  const binRel =
+    typeof cliManifest.bin === 'string' ? cliManifest.bin : cliManifest.bin?.supabase;
+  if (!binRel) {
+    throw new Error('El paquete supabase no expone el binario "supabase".');
+  }
+  cliEntry = path.resolve(path.dirname(cliManifestPath), binRel);
+  if (!fs.existsSync(cliEntry)) {
+    throw new Error(`No existe el binario local: ${cliEntry}`);
+  }
+} catch (error) {
+  console.error('\n❌ Error: la CLI local de Supabase no está instalada o no se pudo resolver.');
+  console.error('   Instálala fijada: npm install --save-dev --save-exact supabase');
+  console.error(`   Detalle: ${error instanceof Error ? error.message : String(error)}\n`);
+  process.exit(1);
+}
+
+// Entorno mínimo para el proceso hijo: no se propaga .env.local completo.
+const childEnv = { SUPABASE_ACCESS_TOKEN: token };
+for (const key of ['PATH', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'SystemRoot', 'TEMP', 'TMP']) {
+  if (process.env[key]) childEnv[key] = process.env[key];
+}
+
+function runSupabaseQuery(extraArgs) {
+  execFileSync(process.execPath, [cliEntry, 'db', 'query', '--linked', ...extraArgs], {
+    stdio: 'pipe',
+    env: childEnv,
+  });
 }
 
 // Lista ordenada de archivos SQL maestros
@@ -88,10 +125,7 @@ async function main() {
     console.log('🧹 Vaciando tablas y reiniciando secuencias de ID...');
     try {
       const truncateSql = 'TRUNCATE Temas, Albumes, Grupos, Personas, Sellos_Discograficos RESTART IDENTITY CASCADE;';
-      execSync(`npx supabase db query --linked "${truncateSql}"`, {
-        stdio: 'pipe',
-        env: { ...process.env, SUPABASE_ACCESS_TOKEN: token },
-      });
+      runSupabaseQuery([truncateSql]);
       console.log('   ✓ Tablas maestras reiniciadas con éxito.\n');
     } catch (err) {
       console.error('   ❌ Error al reiniciar tablas:', err.message);
@@ -116,10 +150,7 @@ async function main() {
 
     process.stdout.write(`   ⏳ Ejecutando: ${relPath} ... `);
     try {
-      execSync(`npx supabase db query --linked -f "${relPath}"`, {
-        stdio: 'pipe',
-        env: { ...process.env, SUPABASE_ACCESS_TOKEN: token },
-      });
+      runSupabaseQuery(['-f', relPath]);
       console.log('✓ OK');
     } catch (err) {
       console.log('❌ ERROR');

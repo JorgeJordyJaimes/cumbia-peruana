@@ -12,6 +12,7 @@ import {
   GitFork,
 } from "lucide-react";
 import type { ArbolGenealogicoResult } from "@/types/database";
+import { isSafeHref } from "@/lib/utils";
 import { MarkdownRenderer } from "@/features/blog";
 import type { InformeEditorial } from "../services/informes.server";
 
@@ -235,7 +236,7 @@ export function InformeDetailView({ arbol, informe = null }: InformeDetailViewPr
                       <span className="font-bold text-[#1F1305]">
                         [{fuente.tipo || "SIN TIPO"}]
                       </span>{" "}
-                      {fuente.url && /^(https?:\/\/|\/)/.test(fuente.url) ? (
+                      {fuente.url && isSafeHref(fuente.url) ? (
                         <a
                           href={fuente.url}
                           target="_blank"

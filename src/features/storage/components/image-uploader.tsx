@@ -12,7 +12,6 @@ const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB
 interface ImageUploaderProps {
   bucketName?: string;
   folderPath: string; // e.g. "albumes", "grupos", "personas", "sellos"
-  fileId: string | number;
   suffix?: string; // e.g. "portada", "contraportada", "foto", "logo"
   currentUrl?: string | null;
   onUploaded: (publicUrl: string) => Promise<void> | void;
@@ -102,7 +101,6 @@ async function convertToWebP(
 export function ImageUploader({
   bucketName = "media",
   folderPath,
-  fileId,
   suffix = "img",
   currentUrl,
   onUploaded,
@@ -156,10 +154,12 @@ export function ImageUploader({
       setPhase("uploading");
       const timestamp = Date.now();
       const sanitizedFolder = folderPath.replace(/[^a-zA-Z0-9_\-\/]/g, "").replace(/\.\./g, "").replace(/^\/+|\/+$/g, "");
-      const sanitizedFileId = String(fileId).replace(/[^a-zA-Z0-9_\-]/g, "");
+      // Nombre opaco: la clave del objeto no debe revelar el slug de un
+      // borrador ni el identificador editorial de la entidad.
+      const opaqueId = globalThis.crypto.randomUUID();
       const sanitizedSuffix = suffix.replace(/[^a-zA-Z0-9_\-]/g, "");
       const sanitizedBucket = bucketName.replace(/[^a-zA-Z0-9_\-]/g, "");
-      const storagePath = `${sanitizedFolder}/${sanitizedFileId}-${sanitizedSuffix}-${timestamp}.webp`;
+      const storagePath = `${sanitizedFolder}/${opaqueId}-${sanitizedSuffix}-${timestamp}.webp`;
 
       const supabase = createClient();
       const { error: uploadError } = await supabase.storage

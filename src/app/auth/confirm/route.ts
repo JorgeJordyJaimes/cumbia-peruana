@@ -7,10 +7,18 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const nextParam = searchParams.get("next");
-  const next =
-    nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
-      ? nextParam
-      : "/admin/reset-password";
+  const nextFallback = "/admin/reset-password";
+  let next = nextFallback;
+  if (nextParam) {
+    try {
+      const resolved = new URL(nextParam, origin);
+      if (resolved.origin === origin) {
+        next = `${resolved.pathname}${resolved.search}${resolved.hash}`;
+      }
+    } catch {
+      next = nextFallback;
+    }
+  }
 
   if (tokenHash && type) {
     const supabase = await createClient();

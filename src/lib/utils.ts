@@ -7,5 +7,9 @@ export { cn } from "cn";
  */
 export function isSafeHref(value?: string | null): value is string {
   if (!value) return false;
-  return /^(https?:\/\/|\/)/i.test(value.trim());
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  // Rechazar referencias de red (//host y /\host) antes de aceptar rutas internas.
+  if (trimmed.startsWith("//") || trimmed.startsWith("/\\")) return false;
+  return /^(https?:\/\/|\/(?!\/))/i.test(trimmed);
 }

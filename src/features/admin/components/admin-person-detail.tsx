@@ -145,13 +145,8 @@ export function AdminPersonDetail({ arbol, initialInforme }: AdminPersonDetailPr
     fuentes: FuentePericialItem[];
     estado: EstadoEditorial;
   }) => {
-    setInformeContenido(data.contenidoMd);
-    setSello(data.sello);
-    setFuentes(data.fuentes);
-    setEstado(data.estado);
-
     try {
-      // 1. Guardar en informes_personas
+      // 1. Guardar en informes_personas y abortar si falla.
       const { error: informeError } = await supabase
         .from("informes_personas")
         .upsert(
@@ -167,16 +162,29 @@ export function AdminPersonDetail({ arbol, initialInforme }: AdminPersonDetailPr
         );
 
       if (informeError) {
-        console.warn("Aviso en informes_personas:", informeError.message);
+        throw new Error("No se pudo guardar el informe pericial: " + informeError.message);
       }
 
-      // 2. Sincronizar en tabla personas (compatibilidad con vistas actuales)
-      await supabase
-        .from("personas")
-        .update({
-          biografia: data.contenidoMd,
-        })
-        .eq("id_persona", person.id_persona);
+      // 2. La columna pública `personas.biografia` solo se sincroniza cuando el
+      //    informe está publicado. Un borrador nunca debe filtrarse a las vistas
+      //    públicas (/informes, /informes/[id], /genealogia) ni al RPC anónimo.
+      if (data.estado === "publicado") {
+        const { error: bioError } = await supabase
+          .from("personas")
+          .update({
+            biografia: data.contenidoMd,
+          })
+          .eq("id_persona", person.id_persona);
+
+        if (bioError) {
+          throw new Error("No se pudo sincronizar la biografía pública: " + bioError.message);
+        }
+      }
+
+      setInformeContenido(data.contenidoMd);
+      setSello(data.sello);
+      setFuentes(data.fuentes);
+      setEstado(data.estado);
 
       showNotification(`Informe pericial guardado como [${data.estado.toUpperCase()}].`);
       router.refresh();
@@ -373,7 +381,6 @@ export function AdminPersonDetail({ arbol, initialInforme }: AdminPersonDetailPr
               <div className="border-2 border-[#1F1305] p-2 bg-[#EDE0D0]/40">
                 <ImageUploader
                   folderPath="personas"
-                  fileId={person.id_persona}
                   suffix="foto"
                   currentUrl={fotoUrl}
                   label="Fotografía del Músico / Compositor"

@@ -36,7 +36,7 @@
 | **Node.js** | `>= 20.9.0` (LTS recomendado) | `node --version` | Vía [nodejs.org](https://nodejs.org/) o administrador de versiones `nvm`. |
 | **npm** | `>= 10.0.0` | `npm --version` | Incluido de forma nativa con Node.js. |
 | **Git** | `>= 2.30.0` | `git --version` | Vía [git-scm.com](https://git-scm.com/) o `winget install Git.Git`. |
-| **Supabase CLI** | `>= 1.140.0` (opcional/migraciones)| `supabase --version` | `npm install -g supabase` o `scoop install supabase`. |
+| **Supabase CLI** | `3.4.0` fijada en `devDependencies` | `npm ls supabase` | Se instala con `npm install`; `db:poblar` resuelve la CLI local y falla si no está, sin `npx`. |
 | **Modern Web Guidance** | Node `>= 22` | `npx modern-web-guidance@latest --version` | `npx modern-web-guidance@latest install` |
 
 ### 2.1 Skills globales requeridas

@@ -17,6 +17,23 @@
 
 ---
 
+## [1.6.0] - 2026-11-28 (Remediación de seguridad de la auditoría)
+
+### Corregido
+- `personas.biografia` solo se sincroniza cuando el informe pericial está `publicado`; un borrador ya no se filtra a `/informes`, `/informes/[id]` ni al RPC genealógico anónimo.
+- `scripts/poblar-db.mjs` usa la CLI local `supabase` fijada por `package-lock.json`, con `execFileSync` y un entorno mínimo; se elimina `npx` y la propagación de todo `.env.local` al proceso hijo.
+- El bucket `media` deja de permitir el listado anónimo de objetos; la lectura pública por URL sigue activa para las imágenes publicadas.
+- `/auth/confirm` valida `next` comparando el origen resuelto, no el prefijo de la cadena.
+- `isSafeHref` y el render de fuentes de informes rechazan `//host` y `/\host`.
+
+### Seguridad
+- Next.js actualizado a `16.4.6` para corregir el RCE crítico de `next/og` ImageResponse y los avisos asociados.
+
+### Migraciones
+- `20261128000000_media_bucket_no_public_listing.sql`.
+
+---
+
 ## [1.5.1] - 2026-11-28 (Formularios de autenticación accesibles)
 
 ### Añadido

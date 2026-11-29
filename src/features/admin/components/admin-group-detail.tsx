@@ -566,7 +566,6 @@ export function AdminGroupDetail({
           <div className="w-full lg:w-80 shrink-0 p-4 border-2 border-[#1F1305] bg-[#FAF8F5] shadow-[3px_3px_0px_#1F1305]">
             <ImageUploader
               folderPath="grupos"
-              fileId={group.id}
               suffix="foto"
               currentUrl={group.photoUrl}
               label="Actualizar Foto Oficial del Grupo"
@@ -853,7 +852,6 @@ export function AdminGroupDetail({
                           </div>
                           <ImageUploader
                             folderPath="albumes"
-                            fileId={album.id}
                             suffix="portada"
                             currentUrl={album.coverUrl}
                             label={`Subir ${frontLabel}`}
@@ -889,7 +887,6 @@ export function AdminGroupDetail({
                           </div>
                           <ImageUploader
                             folderPath="albumes"
-                            fileId={album.id}
                             suffix="contraportada"
                             currentUrl={album.backCoverUrl}
                             label={`Subir ${backLabel}`}
