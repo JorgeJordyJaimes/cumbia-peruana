@@ -17,6 +17,27 @@
 
 ---
 
+## [1.5.1] - 2026-11-28 (Formularios de autenticación accesibles)
+
+### Añadido
+- Validación nativa con `:user-invalid` en login, recuperación y nueva contraseña.
+- Sincronización de `aria-invalid` y `aria-describedby` mediante `useNativeValidation`.
+- Región `aria-live="polite"` para anunciar errores de campo.
+- Toggle accesible de mostrar/ocultar contraseña con `aria-pressed`.
+- Hints de contraseña, indicador de campos obligatorios y mensajes de error visibles.
+- `autocomplete="username"` para el correo de login y `current-password`/`new-password` según el flujo.
+- Áreas táctiles de 48 px en inputs, botones de envío y toggles.
+
+### Cambiado
+- Los formularios usan etiquetas asociadas con `htmlFor`/`id` y `name` estable.
+- Los errores de Supabase se anuncian con `role="alert"`; los éxitos con `role="status"`.
+- Los campos aplican `spellCheck={false}`, `autoCapitalize="none"` y `autoCorrect="off"` donde corresponde.
+
+### Modern Web Guidance
+- Guías aplicadas: `forms`, `validate-input-after-interaction`, `accessible-error-announcement`, `autofill-sign-in-form` y `required-field-feedback`.
+
+---
+
 ## [1.5.0] - 2026-11-28 (Modern Web Guidance global)
 
 ### Añadido

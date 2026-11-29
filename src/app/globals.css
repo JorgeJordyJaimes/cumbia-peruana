@@ -89,6 +89,42 @@ dialog.variant-oscura::backdrop {
   }
 }
 
+/* Formularios de autenticación: validación nativa posterior a la interacción. */
+.auth-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.auth-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.auth-field:has(.auth-input:user-invalid) .auth-input {
+  border-color: #e80000;
+  background-color: #fee2e2;
+}
+
+.auth-error {
+  display: none;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: #991b1b;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.auth-field:has(.auth-input:user-invalid) .auth-error {
+  display: flex;
+}
+
+@media (pointer: coarse) {
+  .auth-input {
+    min-height: 52px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

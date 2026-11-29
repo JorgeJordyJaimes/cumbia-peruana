@@ -122,6 +122,7 @@
   * *Cuando* solicita recuperación desde `/admin/forgot-password`.
   * *Entonces* Supabase envía un enlace a `/admin/reset-password` y el usuario puede definir una nueva contraseña.
   * El enlace inválido o expirado muestra un estado de error explícito y permite solicitar uno nuevo.
+  * Los formularios usan validación nativa accesible, autofill correcto y toggle de contraseña.
   * El flujo no crea usuarios nuevos y no afecta el login de cuentas existentes.
 * **Prioridad:** Debe tener (`Must`) · **Estado:** `CONFIRMADA` · `IMPLEMENTADO`
 * **Módulo / Rutas:** `src/features/auth/components/forgot-password-form.tsx`, `reset-password-form.tsx`, `/admin/forgot-password`, `/admin/reset-password`, `/auth/confirm`.
