@@ -81,3 +81,18 @@ Una vez verificada la puerta de calidad:
 
 Si un cambio de código altera rutas, componentes, modelos o reglas de negocio, el agente **debe actualizar en el mismo turno el archivo Markdown correspondiente dentro de `docs/`**.
 Consulte [docs/README.md](./docs/README.md) para ubicar el documento responsable.
+
+---
+
+## 6. Skills Globales Obligatorias de la Máquina
+
+Toda máquina de desarrollo debe instalar la skill global **`modern-web-guidance`** para que cualquier agente consulte las prácticas actuales de HTML, CSS y JavaScript de cliente antes de implementar interfaces:
+
+```bash
+npx modern-web-guidance@latest install
+```
+
+- Debe quedar instalada a nivel de usuario, no solo dentro del proyecto.
+- Ruta esperada en Windows: `C:\Users\<usuario>\.agents\skills\modern-web-guidance`.
+- Se usa obligatoriamente antes de modales, tablas, formularios, animaciones, view transitions, accesibilidad, Core Web Vitals o APIs modernas del navegador.
+- El inventario y la justificación viven en [docs/07-gestion/catalogo-skills.md](./docs/07-gestion/catalogo-skills.md).

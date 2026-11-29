@@ -17,6 +17,22 @@
 
 ---
 
+## [1.5.0] - 2026-11-28 (Modern Web Guidance global)
+
+### Añadido
+- Skill global **`modern-web-guidance`** instalada a nivel de usuario en `~/.agents/skills/modern-web-guidance`.
+- Enlace a los agentes detectados: AiderDesk, Antigravity, AstrBot, Autohand Code CLI, Augment, IBM Bob, Claude Code, OpenClaw, Gemini CLI, GitHub Copilot y OpenCode.
+- Documentación de instalación obligatoria en `AGENTS.md`, `instalacion-y-entorno.md` y `catalogo-skills.md`.
+
+### Cambiado
+- `scripts/instalar-skills-globales.ps1` ahora instala también Modern Web Guidance para todos los agentes.
+- `docs/07-gestion/catalogo-skills.md` distingue entre skills versionadas del repositorio y skills globales de la máquina.
+
+### Nota
+- `modern-web-guidance` no se registra en `skills-lock.json` porque es una dependencia global, no una skill del proyecto.
+
+---
+
 ## [1.4.1] - 2026-11-22 (Dominio canónico configurable)
 
 ### Añadido

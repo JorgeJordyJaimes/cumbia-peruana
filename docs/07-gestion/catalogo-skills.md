@@ -39,6 +39,25 @@ Actualmente hay **38 directorios de skills en `.agents/skills/`**. De ellos, **3
 
 > `npm run skills:list` ahora usa `scripts/list-skills.mjs` y no depende del binario global `skills`. Las skills ya presentes no se reinstalaron; este documento solo reporta su estado.
 
+### 2.1 Skill global de la máquina: `modern-web-guidance`
+
+Además del catálogo versionado del repositorio, toda máquina de desarrollo debe instalar la skill global **`modern-web-guidance`** (Google Chrome / Microsoft Edge / Mozilla Firefox / MDN):
+
+```bash
+npx modern-web-guidance@latest install
+```
+
+Instalación no interactiva equivalente, usada en este equipo:
+
+```powershell
+npx -y skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance --global --agent "*" --copy --yes
+```
+
+- **Ruta global:** `C:\Users\<usuario>\.agents\skills\modern-web-guidance`
+- **Agentes enlazados:** AiderDesk, Antigravity, AstrBot, Autohand Code CLI, Augment, IBM Bob, Claude Code, OpenClaw, Gemini CLI, GitHub Copilot y OpenCode.
+- **No está en `skills-lock.json` del proyecto** porque es una skill global de la máquina, no una dependencia versionada del repositorio.
+- **Uso obligatorio:** consultarla antes de implementar HTML, CSS, JavaScript de cliente, modales, tablas, formularios, animaciones, view transitions, accesibilidad, Core Web Vitals, imágenes o APIs modernas del navegador.
+
 ---
 
 ## 3. Catálogo Detallado por Especialidad
@@ -65,10 +84,16 @@ Actualmente hay **38 directorios de skills en `.agents/skills/`**. De ellos, **3
 * **`music-to-video`:** Creación de clips visuales y líricas sincronizadas al tempo musical (BPM).
 * **`motion-graphics`:** Gráficas de movimiento cortas (<30s) para intros, banners y separadores de época.
 
+### 3.4 Suite de Web Moderno (global)
+
+* **`modern-web-guidance`:** Guías actualizadas de la plataforma web para evitar patrones obsoletos: Popover API, `<dialog>`, anchor positioning, container queries, view transitions, scroll-driven animations, formularios nativos, `:user-invalid`, accesibilidad, INP/LCP/CLS, `content-visibility`, `fetchpriority`, imágenes, passkeys, sanitización HTML, Web Components, fechas/timezones, IA integrada y WebAssembly.
+* **Regla de activación:** ejecutarla primero en cualquier tarea de HTML/CSS/JS de cliente. No se activa para backend, SQL, CI/CD, Docker, Python/Go, Git o tooling trivial.
+
 ---
 
 ## 4. Actualizar Cuando
 
 - Se instale una nueva skill mediante el comando `npm run skills:install`.
+- Se instale o actualice una skill global con `npx modern-web-guidance@latest install`.
 - Se desinstale o actualice una versión de skill en `skills-lock.json`.
 - Cambie el contexto de uso o recomendación de una suite.

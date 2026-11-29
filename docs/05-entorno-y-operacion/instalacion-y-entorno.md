@@ -37,6 +37,23 @@
 | **npm** | `>= 10.0.0` | `npm --version` | Incluido de forma nativa con Node.js. |
 | **Git** | `>= 2.30.0` | `git --version` | Vía [git-scm.com](https://git-scm.com/) o `winget install Git.Git`. |
 | **Supabase CLI** | `>= 1.140.0` (opcional/migraciones)| `supabase --version` | `npm install -g supabase` o `scoop install supabase`. |
+| **Modern Web Guidance** | Node `>= 22` | `npx modern-web-guidance@latest --version` | `npx modern-web-guidance@latest install` |
+
+### 2.1 Skills globales requeridas
+
+Además de las skills versionadas del repositorio, cada máquina de desarrollo debe instalar la skill global **`modern-web-guidance`**:
+
+```bash
+npx modern-web-guidance@latest install
+```
+
+Instalación no interactiva equivalente:
+
+```powershell
+npx -y skills add GoogleChrome/modern-web-guidance --skill modern-web-guidance --global --agent "*" --copy --yes
+```
+
+Debe quedar en la ruta de usuario `~/.agents/skills/modern-web-guidance` y enlazada a todos los agentes detectados. No se guarda en `skills-lock.json` del proyecto porque es una dependencia global de la máquina. El inventario está en [../07-gestion/catalogo-skills.md](../07-gestion/catalogo-skills.md).
 
 ---
 
@@ -50,6 +67,7 @@ El proyecto requiere un archivo `.env.local` en la raíz del repositorio (`.env.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Sí | Local / Prod | `eyJhbGciOiJIUzI1NiIsIn...` | Clave anónima pública con restricciones RLS. Leída en clientes Supabase. |
 | `SUPABASE_ACCESS_TOKEN` | Sí (scripts) | Local (Solo ingesta)| `sbp_0123456789abcdef...` | Token personal de acceso Supabase. Leído por `scripts/poblar-db.mjs`. |
 | `ADMIN_EMAIL` | Recomendada | Local / Prod | `correo@ejemplo.com` | Correo autorizado para `/admin`. Se evalúa solo en servidor mediante `src/lib/auth/admin.ts`. |
+| `NEXT_PUBLIC_SITE_URL` | Recomendada | Local / Prod | `https://kumbiasound.vercel.app` | URL canónica usada por `metadataBase`, JSON-LD y enlaces absolutos. Fallback: `https://kumbiasound.vercel.app`. |
 
 ---
 
